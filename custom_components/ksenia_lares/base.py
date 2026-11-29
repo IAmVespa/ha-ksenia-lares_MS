@@ -20,6 +20,8 @@ from .const import (
     FAULT_FIELDS,
     FAULT_BUS_PERIPHERALS,
     VOLTAGE_RAW_PER_VOLT,
+    PARTITION_ARM_VALUE,
+    PARTITION_DISARM_VALUE,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -328,6 +330,15 @@ class LaresBase:
         }
 
         return await self.send_command("setOutput", code, params)
+
+    async def set_partition(self, partition: int, code: str, arm: bool) -> bool:
+        """Arm (with exit delay) or disarm a single partition, requires the alarm code"""
+        params = {
+            "partitionId": partition,  # 0-indexed, like partitionsStatus
+            "partitionValue": PARTITION_ARM_VALUE if arm else PARTITION_DISARM_VALUE,
+        }
+
+        return await self.send_command("setArmPartition", code, params)
 
     async def get_descriptions(self, path: str, element: str) -> dict | None:
         """Get descriptions"""

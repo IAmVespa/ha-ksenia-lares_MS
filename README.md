@@ -13,7 +13,7 @@ Platform | Description
 `binary_sensor` | For each zone, defaults to movement sensor. Diagnostic problem sensors for each fault the panel monitors (battery, mains power, power supply, PSTN/GSM/Ethernet/bus, fuses, bus peripherals).
 `sensor` | For each partition, showing the ARM status. Indoor/outdoor temperature when the panel reports them; diagnostic battery and power supply voltage. Last panel event: the text of the latest panel log entry. 
 `alarm_control_panel` | ARM and disarm based on partitions and scenarios
-`switch` | Bypass zones/partitions
+`switch` | Bypass zones/partitions. Arm/disarm a single partition (disabled by default; uses the PIN from the options).
 `event` | Panel log: one event per new entry in the panel log (`event`, `system`, `tamper` or `other`), with its description, source and panel time.
 
 ## Requirements
