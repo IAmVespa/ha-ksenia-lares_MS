@@ -9,6 +9,7 @@ DATA_PARTITIONS = "PARTITIONS"
 DATA_OUTPUTS = "OUTPUTS"
 DATA_STATUS = "STATUS"
 DATA_FAULTS = "FAULTS"
+DATA_CLOCK = "CLOCK"
 DATA_LOGS = "LOGS"
 DATA_LOG_NEW = "LOG_NEW"  # Log entries new since the previous poll, oldest first.
 

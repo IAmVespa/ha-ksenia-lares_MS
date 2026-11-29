@@ -36,6 +36,7 @@ def panel():
     client.lares_status.return_value = None
     client.faults.return_value = None
     client.logs.return_value = None
+    client.panel_clock.return_value = None
     with (
         patch("custom_components.ksenia_lares.LaresBase", return_value=client),
         patch("custom_components.ksenia_lares.config_flow.LaresBase", return_value=client),

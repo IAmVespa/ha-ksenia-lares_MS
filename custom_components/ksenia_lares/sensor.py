@@ -13,7 +13,12 @@ from homeassistant.helpers.update_coordinator import (
 )
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EntityCategory, UnitOfElectricPotential, UnitOfTemperature
+from homeassistant.const import (
+    EntityCategory,
+    UnitOfElectricPotential,
+    UnitOfTemperature,
+    UnitOfTime,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -25,6 +30,7 @@ from .const import (
     DATA_FAULTS,
     DATA_LOGS,
     DATA_LOG_NEW,
+    DATA_CLOCK,
     PARTITION_STATUS_DISARMED,
     PARTITION_STATUS_ARMED,
     PARTITION_STATUS_ARMED_IMMEDIATE,
@@ -40,9 +46,13 @@ DEFAULT_DEVICE_CLASS = "motion"
 
 @dataclass(frozen=True, kw_only=True)
 class LaresPanelSensorDescription(SensorEntityDescription):
-    """A panel value: `data_key` selects the coordinator data, `key` the value in it."""
+    """A panel value: `data_key` selects the coordinator data, `key` the value in it.
+
+    `attributes` lists other keys of the same data to expose as attributes.
+    """
 
     data_key: str
+    attributes: tuple[str, ...] = ()
 
 
 PANEL_SENSORS = (
@@ -81,6 +91,16 @@ PANEL_SENSORS = (
         native_unit_of_measurement=UnitOfElectricPotential.VOLT,
         suggested_display_precision=2,
         entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    LaresPanelSensorDescription(
+        key="drift",
+        translation_key="clock_drift",
+        data_key=DATA_CLOCK,
+        device_class=SensorDeviceClass.DURATION,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTime.SECONDS,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        attributes=("panel_time", "web_server_firmware", "web_server_html"),
     ),
 )
 
@@ -188,6 +208,14 @@ class LaresPanelSensor(CoordinatorEntity, SensorEntity):
     def native_value(self):
         """Return the current value."""
         return _panel_value(self.coordinator.data, self.entity_description)
+
+    @property
+    def extra_state_attributes(self) -> dict | None:
+        """Return the related values listed in the description, if any."""
+        if not self.entity_description.attributes:
+            return None
+        data = (self.coordinator.data or {}).get(self.entity_description.data_key) or {}
+        return {key: data.get(key) for key in self.entity_description.attributes}
 
 
 class LaresLastLogSensor(CoordinatorEntity, SensorEntity):

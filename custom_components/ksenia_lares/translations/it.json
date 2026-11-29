@@ -54,7 +54,8 @@
             "temperature_outdoor": { "name": "Temperatura esterna" },
             "battery_voltage": { "name": "Tensione batteria" },
             "power_supply_voltage": { "name": "Tensione alimentatore" },
-            "last_log_entry": { "name": "Ultimo evento centrale" }
+            "last_log_entry": { "name": "Ultimo evento centrale" },
+            "clock_drift": { "name": "Scostamento orologio centrale" }
         },
         "binary_sensor": {
             "low_battery": { "name": "Batteria scarica" },

@@ -54,7 +54,8 @@
             "temperature_outdoor": { "name": "Outdoor temperature" },
             "battery_voltage": { "name": "Battery voltage" },
             "power_supply_voltage": { "name": "Power supply voltage" },
-            "last_log_entry": { "name": "Last panel event" }
+            "last_log_entry": { "name": "Last panel event" },
+            "clock_drift": { "name": "Panel clock drift" }
         },
         "binary_sensor": {
             "low_battery": { "name": "Battery low" },
